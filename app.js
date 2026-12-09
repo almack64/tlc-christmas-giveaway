@@ -29,13 +29,13 @@ function tierBadgeClass(tier) {
 }
 
 function tierDisplay(tier) {
-  if (tier === 'Raffle Item') return 'Grand Prize Raffle';
+  if (tier === 'Raffle Item') return 'Grand Blessing';
   if (tier === 'Free Item') return 'Free Bonus';
   return (tier || '').replace(' Item', ' Ticket');
 }
 
 function statusBadge(item) {
-  if (item.tier === 'Raffle Item') return { label: 'Raffle Entry', cls: 'badge-raffle' };
+  if (item.tier === 'Raffle Item') return { label: 'Free Entry', cls: 'badge-raffle' };
   if (item.remaining === 0) return { label: 'Claimed', cls: 'badge-claimed' };
   if (item.remaining === 1) return { label: 'Limited', cls: 'badge-limited' };
   return { label: 'Available', cls: 'badge-avail' };
@@ -159,7 +159,7 @@ function renderRaffle() {
         ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.description)}" loading="lazy" onerror="this.remove()">` : categoryIconSvg('Raffle')}
       </div>
       <div class="raffle-info">
-        <span class="badge badge-raffle">Free Raffle Entry</span>
+        <span class="badge badge-raffle">Grand Blessing Entry</span>
         <h3 class="raffle-title">${escapeHtml(item.description)}</h3>
       </div>
     `;
@@ -270,7 +270,7 @@ function openModal(item) {
   meta.textContent = `Category: ${item.category || grp} • Recommended Age: ${item.ageRange}`;
 
   if (item.tier === 'Raffle Item') {
-    note.textContent = 'Included in our Free Community Raffle! Every household checking in on Dec 12 or Dec 19 gets 1 free entry.';
+    note.textContent = 'Included in our Grand Blessing Drawing! Every household checking in on Dec 12 or Dec 19 gets 1 free entry.';
   } else if (item.tier === 'Free Item') {
     note.textContent = 'Free Bonus Gift — does not count toward your household ticket limit.';
   } else {
@@ -339,51 +339,24 @@ document.getElementById('carousel-next').addEventListener('click', () => {
   document.getElementById('raffle-track').scrollBy({ left: 260, behavior: 'smooth' });
 });
 
-// Gentle Holiday Music Box (Web Audio API, opt-in)
-let audioCtx = null;
-let musicTimer = null;
-const melody = [
-  [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
-  [659.25, 0.35], [659.25, 0.35], [659.25, 0.7],
-  [659.25, 0.35], [783.99, 0.35], [523.25, 0.5], [587.33, 0.2], [659.25, 1.0],
-  [698.46, 0.35], [698.46, 0.35], [698.46, 0.5], [698.46, 0.2],
-  [698.46, 0.35], [659.25, 0.35], [659.25, 0.35], [659.25, 0.35],
-  [659.25, 0.35], [587.33, 0.35], [587.33, 0.35], [659.25, 0.35], [587.33, 0.65], [783.99, 0.7]
-];
-let noteIdx = 0;
-
-function playNextNote() {
-  if (!audioCtx || audioCtx.state === 'suspended') return;
-  const [freq, dur] = melody[noteIdx % melody.length];
-  noteIdx++;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'sine';
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.04);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + dur + 0.05);
-  musicTimer = setTimeout(playNextNote, dur * 1000);
-}
+// Holiday Instrumental Music (Silent Night MP3, opt-in)
+const bgMusic = new Audio('audio/silent-night.mp3');
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
 
 document.getElementById('music-toggle').addEventListener('click', function () {
   const playing = this.getAttribute('aria-pressed') === 'true';
   const label = document.getElementById('music-label');
   if (playing) {
-    clearTimeout(musicTimer);
-    if (audioCtx) audioCtx.suspend();
+    bgMusic.pause();
     this.setAttribute('aria-pressed', 'false');
-    label.textContent = 'Play Holiday Chimes';
+    label.textContent = 'Play Silent Night';
   } else {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    audioCtx.resume().then(() => {
+    bgMusic.play().then(() => {
       this.setAttribute('aria-pressed', 'true');
-      label.textContent = 'Pause Holiday Chimes';
-      playNextNote();
+      label.textContent = 'Pause Silent Night';
+    }).catch(err => {
+      console.warn('Audio playback blocked or file missing:', err);
     });
   }
 });
