@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Giveaway | The Lord's Church of Pittsburgh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="garland-strip" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-top-bar">
+        <span class="church-pill">&#10022; The Lord's Church of Pittsburgh &bull; "The Church That Love Built"</span>
+        <div class="hero-actions">
+          <button type="button" id="music-toggle" class="icon-pill" aria-pressed="false">
+            <span id="music-icon" aria-hidden="true">&#9835;</span>
+            <span id="music-label">Play Holiday Chimes</span>
+          </button>
+          <span class="sync-badge" id="sync-status">Live Catalog</span>
+        </div>
+      </div>
+
+      <div class="scripture-banner">
+        <span class="star-emblem" aria-hidden="true">&#10023;</span>
+        <p>"For unto us a child is born, unto us a son is given..." &mdash; <strong>Isaiah 9:6</strong></p>
+      </div>
+
+      <h1 class="hero-title">2026 Christmas Giveaway</h1>
+      <p class="hero-subtitle">
+        Celebrating the love of Christ by blessing our neighbors across two Saturdays with toys, apparel, home essentials, and grand-prize collector sets &mdash; first-come, first-served with fair household limits.
+      </p>
+
+      <div class="event-meta">
+        <div class="meta-chip"><strong>Dates:</strong> Sat, Dec 12 &amp; Sat, Dec 19</div>
+        <div class="meta-chip"><strong>Location:</strong> 2517 Haymaker Rd., Monroeville, PA</div>
+        <div class="meta-chip"><strong>Stock:</strong> 740+ Gifts Across 250+ Styles</div>
+      </div>
+
+      <div class="ticket-guide" aria-label="Household ticket guide">
+        <div class="ticket-pill ticket-blue"><span class="dot"></span><strong>1 Blue Ticket</strong> Featured Gift</div>
+        <div class="ticket-pill ticket-green"><span class="dot"></span><strong>1 Green Ticket</strong> Toys &amp; Games</div>
+        <div class="ticket-pill ticket-yellow"><span class="dot"></span><strong>2 Yellow Tickets</strong> Everyday &amp; Care</div>
+        <div class="ticket-pill ticket-raffle"><span class="dot"></span><strong>1 Free Raffle Entry</strong> Grand Prizes</div>
+        <div class="ticket-pill ticket-free"><span class="dot"></span><strong>Free Bonus</strong> Gift of Love &amp; Hope Booklets</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Grand Prize Raffle Carousel -->
+    <section class="raffle-section" aria-labelledby="raffle-heading">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">&#10022; Free Community Drawing</span>
+          <h2 id="raffle-heading">Grand Prize Raffle Spotlight</h2>
+          <p class="section-desc">Every household checking in on Dec 12 or Dec 19 receives 1 free raffle entry for a shot at these collector sets and major home prizes.</p>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" id="carousel-prev" class="nav-circle" aria-label="Previous raffle item">&#8592;</button>
+          <button type="button" id="carousel-next" class="nav-circle" aria-label="Next raffle item">&#8594;</button>
+        </div>
+      </div>
+      <div class="raffle-track" id="raffle-track" tabindex="0"></div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-panel" aria-label="Filter gifts">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="Search LEGO, Timberland, Polo, puzzles, beauty, heaters..." autocomplete="off">
+        </div>
+        <select id="age-select" aria-label="Filter by age range">
+          <option value="all">All Ages</option>
+          <option value="Toddler (0-3)">Toddler (0&ndash;3)</option>
+          <option value="Kids (4-7)">Kids (4&ndash;7)</option>
+          <option value="Tweens & Teens (8-14)">Tweens &amp; Teens (8&ndash;14)</option>
+          <option value="Adults / 18+">Adults / 18+</option>
+          <option value="All Ages / Family">All Ages / Family</option>
+        </select>
+      </div>
+
+      <div class="filter-group" id="category-tabs" role="tablist" aria-label="Categories">
+        <button type="button" class="filter-chip is-active" data-cat="all">All Gifts</button>
+        <button type="button" class="filter-chip" data-cat="Raffle">Grand Prize Raffle</button>
+        <button type="button" class="filter-chip" data-cat="Toys & Games">Toys &amp; Games</button>
+        <button type="button" class="filter-chip" data-cat="Clothing & Shoes">Clothing &amp; Shoes</button>
+        <button type="button" class="filter-chip" data-cat="Beauty & Care">Beauty &amp; Personal Care</button>
+        <button type="button" class="filter-chip" data-cat="Home & Tech">Home &amp; Electronics</button>
+        <button type="button" class="filter-chip" data-cat="Free Bonus">Free Bonus</button>
+      </div>
+
+      <div class="tier-row">
+        <span class="tier-label">Ticket Tier:</span>
+        <div class="tier-pills" id="tier-pills">
+          <button type="button" class="tier-btn is-active" data-tier="all">All</button>
+          <button type="button" class="tier-btn" data-tier="Raffle Item">Raffle</button>
+          <button type="button" class="tier-btn" data-tier="Blue Item">Blue</button>
+          <button type="button" class="tier-btn" data-tier="Green Item">Green</button>
+          <button type="button" class="tier-btn" data-tier="Yellow Item">Yellow</button>
+          <button type="button" class="tier-btn" data-tier="Free Item">Free</button>
+        </div>
+        <span class="result-count" id="result-count">Loading gifts...</span>
+      </div>
+    </section>
+
+    <!-- Catalog Grid -->
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="sr-only">Giveaway Catalog</h2>
+      <div class="gift-grid" id="gift-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>No gifts matched your current filters. Try clearing your search or switching categories.</p>
+        <button type="button" id="reset-filters" class="btn-gold">Reset All Filters</button>
+      </div>
+    </section>
+
+    <!-- Christ-Centered Welcome Banner -->
+    <section class="welcome-worship" aria-label="Worship invitation">
+      <div class="worship-inner">
+        <span class="eyebrow">You Are Always Welcome Home</span>
+        <h2>Join Us for Worship at The Lord's Church</h2>
+        <p>Every gift here is shared in love &mdash; and our doors are open to your whole family every week. Experience uplifting worship, practical Word, and genuine community.</p>
+        <div class="worship-times">
+          <span><strong>Sundays:</strong> Worship Service at 11:00 AM</span>
+          <span><strong>Wednesdays:</strong> Hybrid Bible Class at 7:00 PM</span>
+          <span><strong>24-Hr Prayer Line:</strong> (844) 944-4446</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Detail Modal -->
+  <div class="modal-backdrop" id="item-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close detail">&times;</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modal-badges"></div>
+        <h3 id="modal-title"></h3>
+        <p class="modal-meta" id="modal-meta"></p>
+        <p class="modal-note" id="modal-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>The Lord's Church of Pittsburgh &bull; 2517 Haymaker Rd., Monroeville, PA 15146 &bull; (412) 856-9099 &bull; Sneak Peek availability updates automatically.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
