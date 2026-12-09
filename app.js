@@ -163,8 +163,8 @@ function renderRaffle() {
         <h3 class="raffle-title">${escapeHtml(item.description)}</h3>
       </div>
     `;
-    card.addEventListener('click', () => openModal(item));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item); });
+    card.addEventListener('click', () => openModal(item, card));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item, card); });
     track.appendChild(card);
   }
 }
@@ -242,14 +242,15 @@ function renderGrid() {
 
     card.appendChild(mediaDiv);
     card.appendChild(body);
-    card.addEventListener('click', () => openModal(item));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item); });
+    card.addEventListener('click', () => openModal(item, card));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item, card); });
     grid.appendChild(card);
   }
 }
 
-function openModal(item) {
+function openModal(item, triggerEl) {
   const modal = document.getElementById('item-modal');
+  const modalCard = document.getElementById('modal-card');
   const media = document.getElementById('modal-media');
   const badges = document.getElementById('modal-badges');
   const title = document.getElementById('modal-title');
@@ -277,7 +278,36 @@ function openModal(item) {
     note.textContent = `Available first-come, first-served using your household ${tierDisplay(item.tier)}.`;
   }
 
+  // If embedded inside a tall iframe (common on mobile website builders),
+  // position the modal right where the user tapped instead of off-screen at the center of the tall iframe.
+  const inIframe = window.self !== window.top;
+  if (inIframe && triggerEl) {
+    const rect = triggerEl.getBoundingClientRect();
+    const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    const targetTop = Math.max(16, Math.min(rect.top + window.scrollY - 60, docHeight - 460));
+    modal.classList.add('is-iframe-positioned');
+    modal.style.height = `${docHeight}px`;
+    modalCard.style.marginTop = `${targetTop}px`;
+  } else {
+    modal.classList.remove('is-iframe-positioned');
+    modal.style.height = '';
+    modalCard.style.marginTop = '';
+    document.body.style.overflow = 'hidden';
+  }
+
   modal.hidden = false;
+
+  if (inIframe) {
+    requestAnimationFrame(() => {
+      modalCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+}
+
+function closeModal() {
+  const modal = document.getElementById('item-modal');
+  modal.hidden = true;
+  document.body.style.overflow = '';
 }
 
 function escapeHtml(str) {
@@ -325,11 +355,12 @@ document.getElementById('reset-filters').addEventListener('click', () => {
   renderGrid();
 });
 
-document.getElementById('modal-close').addEventListener('click', () => {
-  document.getElementById('item-modal').hidden = true;
-});
+document.getElementById('modal-close').addEventListener('click', closeModal);
 document.getElementById('item-modal').addEventListener('click', e => {
-  if (e.target.id === 'item-modal') document.getElementById('item-modal').hidden = true;
+  if (e.target.id === 'item-modal') closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
 });
 
 document.getElementById('carousel-prev').addEventListener('click', () => {
@@ -365,7 +396,7 @@ document.getElementById('music-toggle').addEventListener('click', function () {
 (function initSnow() {
   const canvas = document.getElementById('snow-canvas');
   const ctx = canvas.getContext('2d');
-  let w = canvas.width = window.innerWidth;
+  let w = canvas.width = document.documentElement.clientWidth;
   let h = canvas.height = window.innerHeight;
   const flakes = Array.from({ length: 42 }, () => ({
     x: Math.random() * w,
@@ -374,7 +405,7 @@ document.getElementById('music-toggle').addEventListener('click', function () {
     s: Math.random() * 0.6 + 0.3
   }));
   window.addEventListener('resize', () => {
-    w = canvas.width = window.innerWidth;
+    w = canvas.width = document.documentElement.clientWidth;
     h = canvas.height = window.innerHeight;
   });
   function tick() {

@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christmas Giveaway | The Lord's Church of Pittsburgh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas Blessing Giveaway | The Lord's Church of Pittsburgh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -26,12 +26,20 @@
         </div>
       </div>
 
+      <div class="hero-banner-wrap">
+        <img
+          src="images/christmas-blessing-banner.jpg"
+          alt="Christmas Blessing Giveaway — Our New Kim Parson's Library, Pitcairn, PA — Saturday, December 12th and Saturday, December 19th, 1:00 PM to 4:00 PM"
+          class="hero-banner"
+        >
+      </div>
+
       <div class="scripture-banner">
         <span class="star-emblem" aria-hidden="true">&#10023;</span>
         <p>"For unto us a child is born, unto us a son is given..." &mdash; <strong>Isaiah 9:6</strong></p>
       </div>
 
-      <h1 class="hero-title">2026 Christmas Giveaway</h1>
+      <h1 class="hero-title">2026 Christmas Blessing Catalog</h1>
       <p class="hero-subtitle">
         Celebrating the love of Christ by blessing our neighbors across two Saturdays with toys, apparel, home essentials, and Grand Blessing collector sets &mdash; first-come, first-served with fair household limits.
       </p>
@@ -56,7 +64,7 @@
     <!-- Grand Blessing Carousel -->
     <section class="raffle-section" aria-labelledby="raffle-heading">
       <div class="section-header">
-        <div>
+        <div class="section-header-text">
           <span class="eyebrow">&#10022; Free Community Drawing</span>
           <h2 id="raffle-heading">Grand Blessing Spotlight</h2>
           <p class="section-desc">Every household checking in on Dec 12 or Dec 19 receives 1 free entry for a chance to receive these collector sets and major home blessings.</p>
@@ -139,7 +147,7 @@
 
   <!-- Lightbox Detail Modal -->
   <div class="modal-backdrop" id="item-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
+    <div class="modal-card" id="modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="Close detail">&times;</button>
       <div class="modal-media" id="modal-media"></div>
       <div class="modal-body">
