@@ -250,7 +250,7 @@ function renderGrid() {
 
 function openModal(item, triggerEl) {
   const modal = document.getElementById('item-modal');
-  const modalCard = document.getElementById('modal-card');
+  const modalCard = document.getElementById('modal-card') || modal.querySelector('.modal-card');
   const media = document.getElementById('modal-media');
   const badges = document.getElementById('modal-badges');
   const title = document.getElementById('modal-title');
@@ -278,30 +278,22 @@ function openModal(item, triggerEl) {
     note.textContent = `Available first-come, first-served using your household ${tierDisplay(item.tier)}.`;
   }
 
-  // If embedded inside a tall iframe (common on mobile website builders),
-  // position the modal right where the user tapped instead of off-screen at the center of the tall iframe.
-  const inIframe = window.self !== window.top;
-  if (inIframe && triggerEl) {
+  // Keep .modal-backdrop fixed to the visible frame.
+  // Only offset vertically if an iframe has been stretched taller than 1200px.
+  const isStretchedIframe = window.self !== window.top && window.innerHeight > 1200;
+  if (isStretchedIframe && triggerEl && modalCard) {
     const rect = triggerEl.getBoundingClientRect();
-    const docHeight = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-    const targetTop = Math.max(16, Math.min(rect.top + window.scrollY - 60, docHeight - 460));
-    modal.classList.add('is-iframe-positioned');
-    modal.style.height = `${docHeight}px`;
-    modalCard.style.marginTop = `${targetTop}px`;
+    const safeTop = Math.max(16, Math.min(rect.top - 40, window.innerHeight - 440));
+    modal.style.alignItems = 'flex-start';
+    modalCard.style.marginTop = `${safeTop}px`;
   } else {
-    modal.classList.remove('is-iframe-positioned');
-    modal.style.height = '';
-    modalCard.style.marginTop = '';
-    document.body.style.overflow = 'hidden';
+    modal.style.alignItems = '';
+    if (modalCard) modalCard.style.marginTop = '';
   }
 
   modal.hidden = false;
-
-  if (inIframe) {
-    requestAnimationFrame(() => {
-      modalCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  }
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
