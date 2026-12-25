@@ -381,15 +381,16 @@ function renderFacebookDrawing() {
   const el = document.getElementById('video-raffle-drawing');
   const linkEl = document.getElementById('fb-drawing-link');
   const fbUrl = VIDEO_CONFIG.raffleDrawingFacebookUrl;
-  if (linkEl && fbUrl) linkEl.href = fbUrl;
+  const startSec = VIDEO_CONFIG.raffleDrawingStartSeconds || 805;
+  if (linkEl && fbUrl) linkEl.href = `${fbUrl}?t=${startSec}`;
   if (!el || !fbUrl) return;
 
   const encoded = encodeURIComponent(fbUrl);
-  // Note: Facebook's iframe plugin may not honor start time on /share/v/ links;
-  // we also display the prominent "Jump to 13:25" pill above the player.
   el.innerHTML = `
     <iframe
-      src="https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=false&t=${VIDEO_CONFIG.raffleDrawingStartSeconds || 805}"
+      src="https://www.facebook.com/plugins/video.php?height=570&href=${encoded}&show_text=false&width=320&t=${startSec}"
+      width="320"
+      height="570"
       title="TLC Grand Blessing Raffle Live Drawing"
       scrolling="no"
       frameborder="0"
