@@ -641,3 +641,44 @@ renderYouTubeSlot('video-sermon', VIDEO_CONFIG.christmasSermon, {
 renderFacebookDrawing();
 renderPastorArchieAlbum();
 renderWinners();
+
+/* ============================================================================
+ * AUTO-RESIZE BRIDGE FOR DUDA IFRAME (ELIMINATES DOUBLE SCROLLBAR)
+ * ========================================================================== */
+(function initIframeResizeBridge() {
+  if (window.self === window.top) return;
+
+  let lastHeight = 0;
+  function postHeight() {
+    const footer = document.querySelector('.site-footer');
+    const height = footer
+      ? Math.ceil(footer.getBoundingClientRect().bottom + window.scrollY + 12)
+      : Math.ceil(document.body.scrollHeight);
+
+    if (height > 200 && Math.abs(height - lastHeight) > 4) {
+      lastHeight = height;
+      window.parent.postMessage({ type: 'tlc-christmas-height', height }, '*');
+    }
+  }
+
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(postHeight);
+    ro.observe(document.body);
+  }
+  // Re-check after images/fonts/embeds finish settling
+  setTimeout(postHeight, 400);
+  setTimeout(postHeight, 1200);
+
+  // Make quick-nav anchor links smoothly scroll the outer Duda page
+  document.querySelectorAll('.quick-nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offsetTop = target.getBoundingClientRect().top + window.scrollY;
+      window.parent.postMessage({ type: 'tlc-christmas-scroll', offsetTop }, '*');
+    });
+  });
+})();
