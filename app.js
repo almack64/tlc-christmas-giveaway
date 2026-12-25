@@ -8,11 +8,11 @@
 const VIDEO_CONFIG = {
   // Paste full YouTube watch URL, youtu.be URL, or 11-char video ID:
   homeForTheHolidays: '', // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
-  cantata: '',            // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
-  christmasSermon: '',    // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+  cantata: '',            // e.g. 'https://www.youtube.com/watch?v=smhnLE8B_FE'
+  christmasSermon: '',    // e.g. 'https://www.youtube.com/watch?v=xtZSltZ-Mcg'
 
   // Facebook Live Drawing video (start hint: 13:25 = 805s)
-  raffleDrawingFacebookUrl: 'https://www.facebook.com/share/v/1Eyb33YXBa/',
+  raffleDrawingFacebookUrl: 'https://www.facebook.com/TheLordsChurchofPGH/videos/1690529109187582/',
   raffleDrawingStartSeconds: 805
 };
 
