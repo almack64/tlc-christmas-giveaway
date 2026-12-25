@@ -622,7 +622,7 @@ if (musicToggle) {
 renderYouTubeSlot('video-home-holidays', VIDEO_CONFIG.homeForTheHolidays, {
   badge: 'Premieres Sunday, Dec. 27',
   title: '"Home for the Holidays" by Our Pastors\' Team',
-  note: 'Video will appear right here starting Sunday, December 27. You can also join live via Zoom.',
+  note: 'Video will appear right here Sunday, December 27.',
   ctaUrl: 'https://tlcnewlife.org/zoom',
   ctaLabel: 'Open Zoom (tlcnewlife.org/zoom)'
 });
