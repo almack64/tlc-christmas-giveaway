@@ -335,6 +335,15 @@ a { color: inherit; }
   border: 0;
 }
 
+.video-frame-wrap.is-facebook {
+  width: 320px;
+  max-width: 100%;
+  height: 570px;
+  aspect-ratio: auto;
+  margin: 0 auto;
+  background: #000000;
+}
+
 .video-placeholder {
   position: absolute;
   inset: 0;
