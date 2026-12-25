@@ -1,392 +1,591 @@
-// Swap this single SHEET_ID when moving from Beverly's working master to your frozen Web Production Copy:
-const SHEET_ID = '1UZIecI3t3uxwqvP1AZFL_ScbtF96JcREk2E9WcAKn4U';
-const SHEET_NAME = 'Inventory';
+/* ============================================================================
+ * TLC /christmas Post-Giveaway & Holiday Hub Configuration
+ * ----------------------------------------------------------------------------
+ * PASTE YOUR FINAL YOUTUBE LINKS BELOW WHEN READY — the page automatically
+ * swaps each "Coming Soon" poster into a live responsive YouTube player!
+ * ========================================================================== */
 
-const state = {
-  items: [],
-  search: '',
-  category: 'all',
-  tier: 'all',
-  age: 'all'
+const VIDEO_CONFIG = {
+  // Paste full YouTube watch URL, youtu.be URL, or 11-char video ID:
+  homeForTheHolidays: '', // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+  cantata: '',            // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+  christmasSermon: '',    // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+
+  // Facebook Live Drawing video (start hint: 13:25 = 805s)
+  raffleDrawingFacebookUrl: 'https://www.facebook.com/share/v/1Eyb33YXBa/',
+  raffleDrawingStartSeconds: 805
 };
 
-function mapCategoryGroup(cat, tier) {
-  if (tier === 'Raffle Item') return 'Raffle';
-  if (tier === 'Free Item') return 'Free Bonus';
-  const c = (cat || '').toLowerCase();
-  if (c.includes('toy') || c.includes('game') || c.includes('puzzle') || c.includes('art')) return 'Toys & Games';
-  if (c.includes('cloth') || c.includes('shoe') || c.includes('accessor')) return 'Clothing & Shoes';
-  if (c.includes('beauty') || c.includes('personal') || c.includes('health')) return 'Beauty & Care';
-  return 'Home & Tech';
-}
-
-function tierBadgeClass(tier) {
-  if (tier === 'Raffle Item') return 'badge-raffle';
-  if (tier === 'Blue Item') return 'badge-blue';
-  if (tier === 'Green Item') return 'badge-green';
-  if (tier === 'Yellow Item') return 'badge-yellow';
-  return 'badge-free';
-}
-
-function tierDisplay(tier) {
-  if (tier === 'Raffle Item') return 'Grand Blessing';
-  if (tier === 'Free Item') return 'Free Bonus';
-  return (tier || '').replace(' Item', ' Ticket');
-}
-
-function statusBadge(item) {
-  if (item.tier === 'Raffle Item') return { label: 'Free Entry', cls: 'badge-raffle' };
-  if (item.remaining === 0) return { label: 'Claimed', cls: 'badge-claimed' };
-  if (item.remaining === 1) return { label: 'Limited', cls: 'badge-limited' };
-  return { label: 'Available', cls: 'badge-avail' };
-}
-
-function categoryIconSvg(group) {
-  const common = 'class="cat-fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"';
-  if (group === 'Toys & Games') {
-    return `<svg ${common}><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4m-4 4c0-2 4-4 4-4s4 2 4 4"/></svg>`;
-  }
-  if (group === 'Clothing & Shoes') {
-    return `<svg ${common}><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>`;
-  }
-  if (group === 'Beauty & Care') {
-    return `<svg ${common}><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>`;
-  }
-  if (group === 'Free Bonus') {
-    return `<svg ${common}><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`;
-  }
-  return `<svg ${common}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
-}
-
-function consolidateSocks(rawItems) {
-  const bombIds = new Set(['198', '199', '228', '229']);
-  const out = [];
-  let sockGroupAdded = false;
-  let totalSockPairs = 0;
-
-  for (const it of rawItems) {
-    if (bombIds.has(String(it.id))) {
-      totalSockPairs += (it.remaining || 0);
-      if (!sockGroupAdded) {
-        sockGroupAdded = true;
-        out.push({
-          id: 'SOCKS-MIX',
-          category: 'Clothing & Shoes',
-          description: 'Bombas Socks — Mix & Match Any 3 Pairs (Sizes XS, M, L, XL)',
-          remaining: 62,
-          unit: 'bundles',
-          ageRange: 'All Ages / Family',
-          tier: 'Yellow Item',
-          image: ''
-        });
-      }
-    } else {
-      out.push(it);
+/* ============================================================================
+ * PASTOR ARCHIE DENNIS, JR. — MEMORIAL CHRISTMAS ALBUM
+ * Set audioMode to 'vercel' if you upload the 13 MP3s into /audio/album/
+ * to unlock the built-in on-page audio player while keeping Drive links/QRs.
+ * ========================================================================== */
+const ALBUM_CONFIG = {
+  audioMode: 'drive', // 'drive' | 'vercel'
+  driveFolderUrl: 'https://drive.google.com/drive/folders/1S6ALDandszefV1IkVkk2-a854SdG_8AF',
+  tracks: [
+    {
+      num: 1,
+      title: 'Silent Night, Holy Night',
+      shortTitle: 'Silent Night',
+      driveUrl: 'https://drive.google.com/file/d/1QfJGlvB_-5Ocf3qmX98Sbczp7ieY0NI7/view?usp=drivesdk',
+      localSrc: 'audio/album/Silent Night Holy Night.mp3',
+      featuredRingPos: 4, // bottom-right
+      qrColor: '#0284c7'
+    },
+    {
+      num: 2,
+      title: 'O Little Town of Bethlehem',
+      shortTitle: 'O Little Town of Bethlehem',
+      driveUrl: 'https://drive.google.com/file/d/1CxAoBDEVrIFkz0Ik0CQkpurb-tbrEaPY/view?usp=drivesdk',
+      localSrc: 'audio/album/O Little Town of Bethlehem.mp3',
+      featuredRingPos: 1, // top-center
+      qrColor: '#be185d'
+    },
+    {
+      num: 3,
+      title: 'One Solitary Life',
+      driveUrl: 'https://drive.google.com/file/d/1ksZ_JAr4VFZKPhKGW6V62nAyUKF14_CR/view?usp=drivesdk',
+      localSrc: 'audio/album/One Solitary Life.mp3'
+    },
+    {
+      num: 4,
+      title: 'Joy To The World',
+      shortTitle: 'Joy to the World',
+      driveUrl: 'https://drive.google.com/file/d/1hMb6NUF9eMB77UrGUGAG0hJNE460sCx6/view?usp=drivesdk',
+      localSrc: 'audio/album/Joy To The World.mp3',
+      featuredRingPos: 5, // bottom-left
+      qrColor: '#4338ca'
+    },
+    {
+      num: 5,
+      title: 'It Came Upon A Midnight Clear',
+      driveUrl: 'https://drive.google.com/file/d/1lblDEUJzNDtFGl3MIHpQIZOgx44T4ao8/view?usp=drivesdk',
+      localSrc: 'audio/album/It Came Upon A Midnight Clear.mp3'
+    },
+    {
+      num: 6,
+      title: 'Ready For Christmas',
+      driveUrl: 'https://drive.google.com/file/d/1KCOJyJsiezZ5eh7Hcv2s0NP1iH8gERyY/view?usp=drivesdk',
+      localSrc: 'audio/album/Ready For Christmas.mp3'
+    },
+    {
+      num: 7,
+      title: 'Hark The Herald Angels Sing',
+      shortTitle: 'Hark the Herald Angels Sing',
+      driveUrl: 'https://drive.google.com/file/d/1dHqTIa8CAjJghEgQiYC2T49wtHMu8GOZ/view?usp=drivesdk',
+      localSrc: 'audio/album/Hark The Herald Angels Sing.mp3',
+      featuredRingPos: 3, // lower-right
+      qrColor: '#7c3aed'
+    },
+    {
+      num: 8,
+      title: 'O Come All Ye Faithful',
+      shortTitle: 'O Come All Ye Faithful',
+      driveUrl: 'https://drive.google.com/file/d/1o_dXs0DrqPHNk-JJUv9HLw9tyXa6kUAL/view?usp=drivesdk',
+      localSrc: 'audio/album/O Come All Ye Faithful.mp3',
+      featuredRingPos: 7, // mid-left
+      qrColor: '#15803d'
+    },
+    {
+      num: 9,
+      title: 'The Greatest Story Ever Told',
+      driveUrl: 'https://drive.google.com/file/d/16h4Fu6bBkO1emuZAquIMNm_lBOsmFR_z/view?usp=drivesdk',
+      localSrc: 'audio/album/The Greatest Story Ever Told.mp3'
+    },
+    {
+      num: 10,
+      title: 'Away In A Manger',
+      shortTitle: 'Away in a Manger',
+      driveUrl: 'https://drive.google.com/file/d/1f3epixSVZ5AoLWWkLnt5H2GPeTl2A_M9/view?usp=drivesdk',
+      localSrc: 'audio/album/Away In A Manger.mp3',
+      featuredRingPos: 6, // lower-left
+      qrColor: '#ea580c'
+    },
+    {
+      num: 11,
+      title: 'White Christmas',
+      driveUrl: 'https://drive.google.com/file/d/1TMLBQHA1ao5MlltztIicMJca0FlR_TmR/view?usp=drivesdk',
+      localSrc: 'audio/album/White Christmas - org.mp3'
+    },
+    {
+      num: 12,
+      title: 'The First Noel',
+      shortTitle: 'The First Noel',
+      driveUrl: 'https://drive.google.com/file/d/1nwSAwsB8RQvReogTEpyo6MtweLmiVRI8/view?usp=drivesdk',
+      localSrc: 'audio/album/The First Noel.mp3',
+      featuredRingPos: 2, // upper-right
+      qrColor: '#92400e'
+    },
+    {
+      num: 13,
+      title: 'A Christmas Prayer',
+      shortTitle: 'A Christmas Prayer',
+      driveUrl: 'https://drive.google.com/file/d/1uD43FjBZ5CvmqTKxAVnDX0wuRu7im99u/view?usp=drivesdk',
+      localSrc: 'audio/album/A Christmas Prayer.mp3',
+      featuredRingPos: 0, // top-left
+      qrColor: '#111827'
     }
+  ]
+};
+
+/* ============================================================================
+ * 15 GRAND BLESSING PRIZES & 19 WINNERS
+ * Cross-referenced from TLC GIVEAWAY SIGN IN SHEET.xlsx (updated 12/24)
+ * and repo data/inventory.json. Shows Ticket # + First Name only.
+ * ========================================================================== */
+const RAFFLE_WINNERS = [
+  {
+    prize: 'LEGO Home Alone',
+    subtitle: 'Collector Set',
+    image: 'images/item-21.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl0MLFC0uxYajhZ7ZiKvD04WUhUhfatYmFSwyWFW5Lo6KbZZdnbSZfZk2b&s=10',
+    winners: [
+      { ticket: '056', firstName: 'Dominque' },
+      { ticket: '068', firstName: 'Mike' },
+      { ticket: '118', firstName: 'Toni' }
+    ]
+  },
+  {
+    prize: 'LEGO The Nightmare Before Christmas',
+    subtitle: 'Set #21351 • 2,193 Pieces',
+    image: 'images/item-78.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuFmU_vFswbV9q6exRaJnC-UPqx03_4vPofMDjhlBdlRZB3EMIP-mcaCs&s=10',
+    winners: [
+      { ticket: '047', firstName: 'Amani' }
+    ]
+  },
+  {
+    prize: 'LEGO U.S.S. Enterprise / Star Trek',
+    subtitle: 'Collector Set',
+    image: 'images/item-28.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcoUInBKp-EwMnF7G4_iAD3u78aYoL-aQQIHstoX_qObfzXEBJVeMfNQRq&s=10',
+    winners: [
+      { ticket: '144', firstName: 'Shawn' }
+    ]
+  },
+  {
+    prize: 'LEGO Titanic',
+    subtitle: 'Collector Set',
+    image: 'images/item-25.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdjiuMqAO7jYdMZ8ZBMA5vwqFYSN6pOqnzCwxj1KzXJTnfhVEIuXxLgHI&s=10',
+    winners: [
+      { ticket: '050', firstName: 'Peggy' }
+    ]
+  },
+  {
+    prize: "LEGO Star Wars Jango Fett's Starship UCS",
+    subtitle: 'Set #75409 • 2,970 Pieces',
+    image: 'images/item-79.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_ClwUqIL7eR7NuF0q0MMwD6_ShLch4GGrOd3Syv-SJhS_1_VlttAL32Q&s=10',
+    winners: [
+      { ticket: '095', firstName: 'Tristan' }
+    ]
+  },
+  {
+    prize: 'LEGO Pirates of the Caribbean',
+    subtitle: 'Jack Sparrow Ship',
+    image: 'images/item-23.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_bQgYJngYhiF6z1V31nU7I2Io9RtbDszuvJEgPrpNxwbBtPg7wtazq2U&s=10',
+    winners: [
+      { ticket: '140', firstName: 'Randal' }
+    ]
+  },
+  {
+    prize: 'LEGO Twilight: The Cullen House',
+    subtitle: 'Collector Set',
+    image: 'images/item-22.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsSDwCZaP-zm6W3HvDm5xxMQyeX3ou6lJ2XPuTEb-nZcSjIDR6upRJDWE&s=10',
+    winners: [
+      { ticket: '132', firstName: "Ey'Airra" }
+    ]
+  },
+  {
+    prize: 'LEGO Batman: Arkham Asylum',
+    subtitle: 'Collector Set',
+    image: 'images/item-24.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Y1V8b8qs5dDarkEQUvKnZw7VY5x6Pv79IgNiOzarutNuYtXWm7hyLWQ&s=10',
+    winners: [
+      { ticket: '112', firstName: 'Adasia' }
+    ]
+  },
+  {
+    prize: 'LEGO Jazz Club',
+    subtitle: 'Le Club de Jazz',
+    image: 'images/item-37.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkJbj3b8CqIEzyWHcYs-9WdG-Cacyi-nO-TDQG2gHluYHahPOcsFnz_qC3&s=10',
+    winners: [
+      { ticket: '127', firstName: 'Abigail' }
+    ]
+  },
+  {
+    prize: 'LEGO Marvel Daily Bugle',
+    subtitle: 'Spider-Verse Collector Set',
+    image: 'images/item-26.jpg',
+    fallbackImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxnf8Q7Ac3l0uGqvJIi5ugCPQ8ASYl94IVa_vVJSTOmuBVx8aVXz8Yyvg&s=10',
+    winners: [
+      { ticket: '078', firstName: 'Justin' }
+    ]
+  },
+  {
+    prize: 'Tatcha Skincare Gift Set',
+    subtitle: 'Luxury Beauty Gift Bag',
+    giftBag: { brand: 'TATCHA', accent: '#6d28d9', bg: '#f5f3ff', ribbon: '#d4af37' },
+    winners: [
+      { ticket: '124', firstName: 'Joan' }
+    ]
+  },
+  {
+    prize: 'Radiant Grace Gift Set',
+    subtitle: 'Fragrance & Body Gift Bag',
+    giftBag: { brand: 'RADIANT GRACE', accent: '#be185d', bg: '#fdf2f8', ribbon: '#d4af37' },
+    winners: [
+      { ticket: '035', firstName: 'Stephanie' },
+      { ticket: '060', firstName: 'Tammy' }
+    ]
+  },
+  {
+    prize: 'CAT 1750A Lithium Power Station',
+    subtitle: 'Jump Starter & Portable Power',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8U_Y0gIT397EkYYHp_K4CukjwYVTyrIrsVAlmeP6yvkz6XnxlSRV8YLo&s=10',
+    giftBag: { brand: 'CAT POWER', accent: '#ca8a04', bg: '#fefce8', ribbon: '#111827' },
+    winners: [
+      { ticket: '032', firstName: 'Antonio' },
+      { ticket: '077', firstName: 'David' }
+    ]
+  },
+  {
+    prize: 'Wish Gift Set',
+    subtitle: 'Holiday Beauty Gift Bag',
+    giftBag: { brand: 'WISH SET', accent: '#0f766e', bg: '#f0fdfa', ribbon: '#d4af37' },
+    winners: [
+      { ticket: '044', firstName: 'Pamela' }
+    ]
+  },
+  {
+    prize: 'Baby Car Seat',
+    subtitle: 'Family Essential Blessing',
+    giftBag: { brand: 'BABY CAR SEAT', accent: '#1d4ed8', bg: '#eff6ff', ribbon: '#d4af37', icon: 'carseat' },
+    winners: [
+      { ticket: '070', firstName: 'Nicole' }
+    ]
   }
-  return out.map(it => it.id === 'SOCKS-MIX' ? { ...it, remaining: Math.floor(totalSockPairs / 3) || 1 } : it);
+];
+
+/* ============================================================================
+ * HELPERS
+ * ========================================================================== */
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
 }
 
-async function fetchLiveFromSheet() {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error('Sheet fetch failed');
-  const text = await res.text();
-  const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
-  if (!match) throw new Error('Invalid GViz response');
-  const json = JSON.parse(match[1]);
-  const rows = json.table.rows || [];
-  const parsed = [];
-
-  for (const r of rows) {
-    const c = r.c || [];
-    const val = idx => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : '';
-    const iid = val(0);
-    const cat = val(1);
-    const desc = val(2);
-    const remStr = val(6);
-    const unit = val(4) || 'each';
-    const age = val(9) || 'All Ages / Family';
-    const tier = val(13);
-    const imgRaw = val(14);
-    if (!desc || desc === 'Item description' || remStr === '0') continue;
-
-    let image = '';
-    if (imgRaw.startsWith('http')) image = imgRaw;
-    else if (imgRaw === 'Use Existing' && iid) image = `images/item-${iid}.jpg`;
-
-    parsed.push({
-      id: iid,
-      category: cat,
-      description: desc,
-      remaining: remStr !== '' && !isNaN(Number(remStr)) ? Number(remStr) : null,
-      unit,
-      ageRange: age,
-      tier: tier || 'Green Item',
-      image
-    });
+function extractYouTubeId(input) {
+  if (!input) return '';
+  const trimmed = input.trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  const patterns = [
+    /[?&]v=([a-zA-Z0-9_-]{11})/,
+    /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/
+  ];
+  for (const re of patterns) {
+    const m = trimmed.match(re);
+    if (m) return m[1];
   }
-  if (!parsed.length) throw new Error('No parsed rows');
-  return parsed;
+  return '';
 }
 
-async function loadInventory() {
-  const syncEl = document.getElementById('sync-status');
-  try {
-    const live = await fetchLiveFromSheet();
-    state.items = consolidateSocks(live);
-    syncEl.textContent = 'Live Sheet Synced';
-  } catch (err) {
-    const res = await fetch('data/inventory.json');
-    const data = await res.json();
-    state.items = consolidateSocks(data.items || []);
-    syncEl.textContent = 'Sneak Peek Ready';
-  }
-  renderRaffle();
-  renderGrid();
+function buildGiftBagSvg(bag) {
+  const accent = bag.accent || '#310D5C';
+  const bg = bag.bg || '#fbf9f4';
+  const ribbon = bag.ribbon || '#d4af37';
+  const brandLines = bag.brand.length > 10 ? bag.brand.split(' ') : [bag.brand];
+  const textMarkup = brandLines.length > 1
+    ? `<text x="90" y="96" text-anchor="middle" fill="#ffffff" font-family="Outfit, sans-serif" font-weight="700" font-size="13" letter-spacing="1.2">${escapeHtml(brandLines[0])}</text>
+       <text x="90" y="114" text-anchor="middle" fill="#f6e7b4" font-family="Outfit, sans-serif" font-weight="700" font-size="12" letter-spacing="1.2">${escapeHtml(brandLines.slice(1).join(' '))}</text>`
+    : `<text x="90" y="105" text-anchor="middle" fill="#ffffff" font-family="Outfit, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5">${escapeHtml(bag.brand)}</text>`;
+
+  return `
+    <svg class="gift-bag-svg" viewBox="0 0 180 150" role="img" aria-label="${escapeHtml(bag.brand)} Gift Bag">
+      <rect width="180" height="150" rx="10" fill="${bg}"/>
+      <!-- Handles -->
+      <path d="M68 48 C68 22, 112 22, 112 48" fill="none" stroke="${ribbon}" stroke-width="5" stroke-linecap="round"/>
+      <!-- Tissue paper peek -->
+      <polygon points="52,48 70,30 88,48" fill="#ffffff" opacity="0.9"/>
+      <polygon points="92,48 110,28 128,48" fill="${ribbon}" opacity="0.35"/>
+      <!-- Bag body -->
+      <rect x="44" y="46" width="92" height="88" rx="10" fill="${accent}"/>
+      <!-- Vertical gold ribbon accent -->
+      <rect x="86" y="46" width="8" height="88" fill="${ribbon}" opacity="0.22"/>
+      <!-- Bow -->
+      <circle cx="90" cy="48" r="6" fill="${ribbon}"/>
+      <ellipse cx="78" cy="46" rx="9" ry="5" fill="${ribbon}" transform="rotate(-18 78 46)"/>
+      <ellipse cx="102" cy="46" rx="9" ry="5" fill="${ribbon}" transform="rotate(18 102 46)"/>
+      <!-- Brand label badge -->
+      <rect x="52" y="76" width="76" height="46" rx="6" fill="rgba(0,0,0,0.24)" stroke="${ribbon}" stroke-width="1.2"/>
+      ${textMarkup}
+    </svg>
+  `;
 }
 
-function renderRaffle() {
-  const track = document.getElementById('raffle-track');
-  const raffles = state.items.filter(i => i.tier === 'Raffle Item');
-  track.innerHTML = '';
-  for (const item of raffles) {
-    const card = document.createElement('article');
-    card.className = 'raffle-card';
-    card.tabIndex = 0;
-    card.innerHTML = `
-      <div class="raffle-thumb">
-        ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.description)}" loading="lazy" onerror="this.remove()">` : categoryIconSvg('Raffle')}
-      </div>
-      <div class="raffle-info">
-        <span class="badge badge-raffle">Grand Blessing Entry</span>
-        <h3 class="raffle-title">${escapeHtml(item.description)}</h3>
-      </div>
+function generateQrSvg(url, color = '#111827') {
+  if (typeof qrcode === 'undefined') {
+    return `<div class="qr-fallback">Open Link</div>`;
+  }
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const raw = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  return raw
+    .replace(/fill="black"/g, `fill="${color}"`)
+    .replace(/fill="#000000"/g, `fill="${color}"`);
+}
+
+/* ============================================================================
+ * 1 & 3. RENDER YOUTUBE VIDEO SLOTS
+ * ========================================================================== */
+function renderYouTubeSlot(containerId, urlOrId, opts) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  const ytId = extractYouTubeId(urlOrId);
+  if (ytId) {
+    el.innerHTML = `
+      <iframe
+        src="https://www.youtube.com/embed/${ytId}?rel=0"
+        title="${escapeHtml(opts.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
     `;
-    card.addEventListener('click', () => openModal(item, card));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item, card); });
-    track.appendChild(card);
-  }
-}
-
-function renderGrid() {
-  const grid = document.getElementById('gift-grid');
-  const empty = document.getElementById('empty-state');
-  const countEl = document.getElementById('result-count');
-  const q = state.search.toLowerCase();
-
-  const filtered = state.items.filter(item => {
-    const grp = mapCategoryGroup(item.category, item.tier);
-    if (state.category !== 'all' && grp !== state.category) return false;
-    if (state.tier !== 'all' && item.tier !== state.tier) return false;
-    if (state.age !== 'all' && item.ageRange !== state.age) return false;
-    if (q) {
-      const hay = `${item.description} ${item.category} ${item.ageRange} ${item.tier}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  // Sort photographed items first so the visual grid looks rich
-  filtered.sort((a, b) => {
-    const aRank = (a.tier === 'Raffle Item' ? 0 : 1) * 2 + (a.image ? 0 : 1);
-    const bRank = (b.tier === 'Raffle Item' ? 0 : 1) * 2 + (b.image ? 0 : 1);
-    return aRank - bRank;
-  });
-
-  countEl.textContent = `Showing ${filtered.length} of ${state.items.length} gift types`;
-  grid.innerHTML = '';
-
-  if (!filtered.length) {
-    empty.hidden = false;
     return;
   }
-  empty.hidden = true;
 
-  for (const item of filtered) {
-    const grp = mapCategoryGroup(item.category, item.tier);
-    const st = statusBadge(item);
+  el.innerHTML = `
+    <div class="video-placeholder">
+      <div class="placeholder-play" aria-hidden="true">&#9654;</div>
+      <span class="placeholder-badge">${escapeHtml(opts.badge)}</span>
+      <h4>${escapeHtml(opts.title)}</h4>
+      <p>${escapeHtml(opts.note)}</p>
+      ${opts.ctaUrl ? `<a href="${opts.ctaUrl}" target="_blank" rel="noopener" class="btn-gold">${escapeHtml(opts.ctaLabel)}</a>` : ''}
+    </div>
+  `;
+}
+
+function renderFacebookDrawing() {
+  const el = document.getElementById('video-raffle-drawing');
+  const linkEl = document.getElementById('fb-drawing-link');
+  const fbUrl = VIDEO_CONFIG.raffleDrawingFacebookUrl;
+  if (linkEl && fbUrl) linkEl.href = fbUrl;
+  if (!el || !fbUrl) return;
+
+  const encoded = encodeURIComponent(fbUrl);
+  // Note: Facebook's iframe plugin may not honor start time on /share/v/ links;
+  // we also display the prominent "Jump to 13:25" pill above the player.
+  el.innerHTML = `
+    <iframe
+      src="https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=false&t=${VIDEO_CONFIG.raffleDrawingStartSeconds || 805}"
+      title="TLC Grand Blessing Raffle Live Drawing"
+      scrolling="no"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+      allowfullscreen="true"
+      loading="lazy">
+    </iframe>
+  `;
+}
+
+/* ============================================================================
+ * 2. RENDER PASTOR ARCHIE ALBUM (CIRCULAR 8-QR RING + 13-SONG TRACKLIST)
+ * ========================================================================== */
+function renderPastorArchieAlbum() {
+  const ring = document.getElementById('featured-qr-ring');
+  const trackList = document.getElementById('full-track-list');
+  const masterQr = document.getElementById('master-album-qr');
+  const masterLink = document.getElementById('master-album-link');
+  const modeHint = document.getElementById('album-mode-hint');
+
+  if (masterLink) masterLink.href = ALBUM_CONFIG.driveFolderUrl;
+  if (masterQr) masterQr.innerHTML = generateQrSvg(ALBUM_CONFIG.driveFolderUrl, '#310D5C');
+  if (modeHint) {
+    modeHint.textContent = ALBUM_CONFIG.audioMode === 'vercel'
+      ? 'Tap any song to play right here'
+      : 'Tap any song to listen in Google Drive';
+  }
+
+  // 8 featured songs positioned around the circular ring (positions 0..7)
+  if (ring) {
+    const featured = ALBUM_CONFIG.tracks
+      .filter(t => typeof t.featuredRingPos === 'number')
+      .sort((a, b) => a.featuredRingPos - b.featuredRingPos);
+
+    for (const track of featured) {
+      const card = document.createElement('a');
+      card.className = `qr-ring-item pos-${track.featuredRingPos}`;
+      card.href = track.driveUrl;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.style.setProperty('--qr-accent', track.qrColor);
+      card.innerHTML = `
+        <span class="qr-song-title">${escapeHtml(track.shortTitle || track.title)}</span>
+        <span class="qr-svg-wrap">${generateQrSvg(track.driveUrl, track.qrColor)}</span>
+        <span class="qr-tap-hint">Tap or Scan</span>
+      `;
+      if (ALBUM_CONFIG.audioMode === 'vercel') {
+        card.addEventListener('click', e => {
+          e.preventDefault();
+          playLocalTrack(track);
+        });
+      }
+      ring.appendChild(card);
+    }
+  }
+
+  // Full 13-track list in original CD order
+  if (trackList) {
+    trackList.innerHTML = '';
+    for (const track of ALBUM_CONFIG.tracks) {
+      const li = document.createElement('li');
+      li.className = 'track-row';
+      const isFeatured = typeof track.featuredRingPos === 'number';
+      li.innerHTML = `
+        <span class="track-num">${String(track.num).padStart(2, '0')}</span>
+        <span class="track-name">
+          ${escapeHtml(track.title)}
+          ${isFeatured ? '<span class="track-featured-dot" title="Featured song">&#9733;</span>' : ''}
+        </span>
+        <a class="track-action" href="${track.driveUrl}" target="_blank" rel="noopener">
+          ${ALBUM_CONFIG.audioMode === 'vercel' ? '&#9654; Play' : 'Listen &#8599;'}
+        </a>
+      `;
+      if (ALBUM_CONFIG.audioMode === 'vercel') {
+        li.querySelector('.track-action').addEventListener('click', e => {
+          e.preventDefault();
+          playLocalTrack(track);
+        });
+      }
+      trackList.appendChild(li);
+    }
+  }
+}
+
+function playLocalTrack(track) {
+  const bar = document.getElementById('album-player-bar');
+  const titleEl = document.getElementById('player-track-title');
+  const audioEl = document.getElementById('album-audio');
+  if (!bar || !audioEl) return;
+  // Pause background Silent Night if playing
+  if (!bgMusic.paused) {
+    bgMusic.pause();
+    const toggle = document.getElementById('music-toggle');
+    const label = document.getElementById('music-label');
+    if (toggle) toggle.setAttribute('aria-pressed', 'false');
+    if (label) label.textContent = 'Play Silent Night';
+  }
+  bar.hidden = false;
+  titleEl.textContent = `${track.num}. ${track.title} — Pastor Archie Dennis, Jr.`;
+  audioEl.src = track.localSrc;
+  audioEl.play().catch(() => {});
+  bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ============================================================================
+ * 4. RENDER GRAND BLESSING WINNERS GRID
+ * ========================================================================== */
+function renderWinners() {
+  const grid = document.getElementById('winners-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  for (const entry of RAFFLE_WINNERS) {
     const card = document.createElement('article');
-    card.className = 'gift-card';
-    card.tabIndex = 0;
+    card.className = 'winner-card';
 
     const mediaDiv = document.createElement('div');
-    mediaDiv.className = item.image ? 'gift-media' : 'gift-media is-icon';
-    if (item.image) {
+    mediaDiv.className = 'winner-media';
+
+    if (entry.image) {
       const img = document.createElement('img');
-      img.src = item.image;
-      img.alt = item.description;
+      img.src = entry.image;
+      img.alt = entry.prize;
       img.loading = 'lazy';
       img.onerror = () => {
-        mediaDiv.className = 'gift-media is-icon';
-        mediaDiv.innerHTML = categoryIconSvg(grp);
+        if (entry.fallbackImage && img.src !== entry.fallbackImage) {
+          img.src = entry.fallbackImage;
+        } else if (entry.giftBag) {
+          mediaDiv.innerHTML = buildGiftBagSvg(entry.giftBag);
+        }
       };
       mediaDiv.appendChild(img);
-    } else {
-      mediaDiv.innerHTML = categoryIconSvg(grp);
+    } else if (entry.giftBag) {
+      mediaDiv.innerHTML = buildGiftBagSvg(entry.giftBag);
     }
 
-    const body = document.createElement('div');
-    body.className = 'gift-body';
-    body.innerHTML = `
-      <div class="badge-row">
-        <span class="badge ${tierBadgeClass(item.tier)}">${tierDisplay(item.tier)}</span>
-        <span class="badge ${st.cls}">${st.label}</span>
+    const winnersMarkup = entry.winners.map(w => `
+      <div class="winner-pill">
+        <span class="ticket-tag">#${escapeHtml(w.ticket)}</span>
+        <span class="winner-first">${escapeHtml(w.firstName)}</span>
       </div>
-      <h3 class="gift-title">${escapeHtml(item.description)}</h3>
-      <div class="gift-meta">
-        <span>${escapeHtml(grp)}</span>
-        <span>${escapeHtml(item.ageRange)}</span>
+    `).join('');
+
+    const body = document.createElement('div');
+    body.className = 'winner-body';
+    body.innerHTML = `
+      <div class="winner-header">
+        <span class="badge badge-raffle">Grand Blessing</span>
+        <h3 class="winner-prize">${escapeHtml(entry.prize)}</h3>
+        ${entry.subtitle ? `<p class="winner-sub">${escapeHtml(entry.subtitle)}</p>` : ''}
+      </div>
+      <div class="winner-list">
+        <span class="winner-list-label">${entry.winners.length > 1 ? 'Winning Tickets' : 'Winning Ticket'}</span>
+        <div class="winner-pills">${winnersMarkup}</div>
       </div>
     `;
 
     card.appendChild(mediaDiv);
     card.appendChild(body);
-    card.addEventListener('click', () => openModal(item, card));
-    card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(item, card); });
     grid.appendChild(card);
   }
 }
 
-function openModal(item, triggerEl) {
-  const modal = document.getElementById('item-modal');
-  const modalCard = document.getElementById('modal-card') || modal.querySelector('.modal-card');
-  const media = document.getElementById('modal-media');
-  const badges = document.getElementById('modal-badges');
-  const title = document.getElementById('modal-title');
-  const meta = document.getElementById('modal-meta');
-  const note = document.getElementById('modal-note');
-  const grp = mapCategoryGroup(item.category, item.tier);
-  const st = statusBadge(item);
-
-  media.innerHTML = item.image
-    ? `<img src="${item.image}" alt="${escapeHtml(item.description)}" onerror="this.parentElement.innerHTML='${categoryIconSvg(grp).replace(/"/g, '&quot;')}'">`
-    : categoryIconSvg(grp);
-
-  badges.innerHTML = `
-    <span class="badge ${tierBadgeClass(item.tier)}">${tierDisplay(item.tier)}</span>
-    <span class="badge ${st.cls}">${st.label}</span>
-  `;
-  title.textContent = item.description;
-  meta.textContent = `Category: ${item.category || grp} • Recommended Age: ${item.ageRange}`;
-
-  if (item.tier === 'Raffle Item') {
-    note.textContent = 'Included in our Grand Blessing Drawing! Every household checking in on Dec 12 or Dec 19 gets 1 free entry.';
-  } else if (item.tier === 'Free Item') {
-    note.textContent = 'Free Bonus Gift — does not count toward your household ticket limit.';
-  } else {
-    note.textContent = `Available first-come, first-served using your household ${tierDisplay(item.tier)}.`;
-  }
-
-  // Keep .modal-backdrop fixed to the visible frame.
-  // Only offset vertically if an iframe has been stretched taller than 1200px.
-  const isStretchedIframe = window.self !== window.top && window.innerHeight > 1200;
-  if (isStretchedIframe && triggerEl && modalCard) {
-    const rect = triggerEl.getBoundingClientRect();
-    const safeTop = Math.max(16, Math.min(rect.top - 40, window.innerHeight - 440));
-    modal.style.alignItems = 'flex-start';
-    modalCard.style.marginTop = `${safeTop}px`;
-  } else {
-    modal.style.alignItems = '';
-    if (modalCard) modalCard.style.marginTop = '';
-  }
-
-  modal.hidden = false;
-  modal.scrollTop = 0;
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-  const modal = document.getElementById('item-modal');
-  modal.hidden = true;
-  document.body.style.overflow = '';
-}
-
-function escapeHtml(str) {
-  return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[s]));
-}
-
-// Filters & Listeners
-document.getElementById('search-input').addEventListener('input', e => {
-  state.search = e.target.value;
-  renderGrid();
-});
-
-document.getElementById('age-select').addEventListener('change', e => {
-  state.age = e.target.value;
-  renderGrid();
-});
-
-document.getElementById('category-tabs').addEventListener('click', e => {
-  const btn = e.target.closest('.filter-chip');
-  if (!btn) return;
-  document.querySelectorAll('#category-tabs .filter-chip').forEach(b => b.classList.remove('is-active'));
-  btn.classList.add('is-active');
-  state.category = btn.dataset.cat;
-  renderGrid();
-});
-
-document.getElementById('tier-pills').addEventListener('click', e => {
-  const btn = e.target.closest('.tier-btn');
-  if (!btn) return;
-  document.querySelectorAll('#tier-pills .tier-btn').forEach(b => b.classList.remove('is-active'));
-  btn.classList.add('is-active');
-  state.tier = btn.dataset.tier;
-  renderGrid();
-});
-
-document.getElementById('reset-filters').addEventListener('click', () => {
-  state.search = '';
-  state.category = 'all';
-  state.tier = 'all';
-  state.age = 'all';
-  document.getElementById('search-input').value = '';
-  document.getElementById('age-select').value = 'all';
-  document.querySelectorAll('#category-tabs .filter-chip').forEach((b, i) => b.classList.toggle('is-active', i === 0));
-  document.querySelectorAll('#tier-pills .tier-btn').forEach((b, i) => b.classList.toggle('is-active', i === 0));
-  renderGrid();
-});
-
-document.getElementById('modal-close').addEventListener('click', closeModal);
-document.getElementById('item-modal').addEventListener('click', e => {
-  if (e.target.id === 'item-modal') closeModal();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
-});
-
-document.getElementById('carousel-prev').addEventListener('click', () => {
-  document.getElementById('raffle-track').scrollBy({ left: -260, behavior: 'smooth' });
-});
-document.getElementById('carousel-next').addEventListener('click', () => {
-  document.getElementById('raffle-track').scrollBy({ left: 260, behavior: 'smooth' });
-});
-
-// Holiday Instrumental Music (Silent Night MP3, opt-in)
+/* ============================================================================
+ * BACKGROUND SILENT NIGHT MUSIC (OPT-IN)
+ * ========================================================================== */
 const bgMusic = new Audio('audio/silent-night.mp3');
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
 
-document.getElementById('music-toggle').addEventListener('click', function () {
-  const playing = this.getAttribute('aria-pressed') === 'true';
-  const label = document.getElementById('music-label');
-  if (playing) {
-    bgMusic.pause();
-    this.setAttribute('aria-pressed', 'false');
-    label.textContent = 'Play Silent Night';
-  } else {
-    bgMusic.play().then(() => {
-      this.setAttribute('aria-pressed', 'true');
-      label.textContent = 'Pause Silent Night';
-    }).catch(err => {
-      console.warn('Audio playback blocked or file missing:', err);
-    });
-  }
-});
+const musicToggle = document.getElementById('music-toggle');
+if (musicToggle) {
+  musicToggle.addEventListener('click', function () {
+    const playing = this.getAttribute('aria-pressed') === 'true';
+    const label = document.getElementById('music-label');
+    if (playing) {
+      bgMusic.pause();
+      this.setAttribute('aria-pressed', 'false');
+      label.textContent = 'Play Silent Night';
+    } else {
+      bgMusic.play().then(() => {
+        this.setAttribute('aria-pressed', 'true');
+        label.textContent = 'Pause Silent Night';
+      }).catch(err => {
+        console.warn('Audio playback blocked or file missing:', err);
+      });
+    }
+  });
+}
 
-// Subtle Falling Snow
+/* ============================================================================
+ * SUBTLE FALLING SNOW
+ * ========================================================================== */
 (function initSnow() {
   const canvas = document.getElementById('snow-canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let w = canvas.width = document.documentElement.clientWidth;
   let h = canvas.height = window.innerHeight;
@@ -416,4 +615,29 @@ document.getElementById('music-toggle').addEventListener('click', function () {
   tick();
 })();
 
-loadInventory();
+/* ============================================================================
+ * INITIALIZE PAGE
+ * ========================================================================== */
+renderYouTubeSlot('video-home-holidays', VIDEO_CONFIG.homeForTheHolidays, {
+  badge: 'Premieres Sunday, Dec. 27',
+  title: '"Home for the Holidays" by Our Pastors\' Team',
+  note: 'Video will appear right here starting Sunday, December 27. You can also join live via Zoom.',
+  ctaUrl: 'https://tlcnewlife.org/zoom',
+  ctaLabel: 'Open Zoom (tlcnewlife.org/zoom)'
+});
+
+renderYouTubeSlot('video-cantata', VIDEO_CONFIG.cantata, {
+  badge: 'Video Coming Soon',
+  title: '2026 Christmas Cantata: God\'s Love Language Is Jesus',
+  note: 'Our edited Christmas Cantata video is being finalized and will be embedded here shortly.'
+});
+
+renderYouTubeSlot('video-sermon', VIDEO_CONFIG.christmasSermon, {
+  badge: 'Video Coming Soon',
+  title: 'Christmas Sunday Sermon (December 20)',
+  note: 'The standalone December 20 Word is being edited and will be embedded here shortly.'
+});
+
+renderFacebookDrawing();
+renderPastorArchieAlbum();
+renderWinners();
