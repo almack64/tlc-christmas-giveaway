@@ -528,11 +528,11 @@ a { color: inherit; }
   height: 470px;
   border-radius: 18px;
   background: url('https://drive.google.com/thumbnail?id=19IuJHUSZ5vazrS0Cnt-faywRBwHe933t&sz=w1000') center / cover no-repeat;
-  opacity: 0.16;
+  opacity: 0.22;
   pointer-events: none;
   z-index: 1;
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 80%);
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 80%);
+  /*-webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 80%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 80%);*/
 }
 
 .qr-ring-center {
