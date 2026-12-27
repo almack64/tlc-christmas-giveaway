@@ -7,7 +7,7 @@
 
 const VIDEO_CONFIG = {
   // Paste full YouTube watch URL, youtu.be URL, or 11-char video ID:
-  homeForTheHolidays: '', // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+  homeForTheHolidays: 'https://youtu.be/Pkk68fyscLQ', // e.g. 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
   cantata: 'smhnLE8B_FE',            // e.g. 'https://www.youtube.com/watch?v=smhnLE8B_FE'
   christmasSermon: 'xtZSltZ-Mcg',    // e.g. 'https://www.youtube.com/watch?v=xtZSltZ-Mcg'
 
